@@ -1,0 +1,25 @@
+#!/usr/bin/bash
+set -euo pipefail
+: "${WAYLAND_DISPLAY:?KWin не создал дисплей Wayland}"
+: "${DBUS_SESSION_BUS_ADDRESS:?Отсутствует шина сеанса}"
+export XDG_CONFIG_HOME="${LUNARIA_USER_CONFIG:?Не задан каталог настроек}"
+unset LUNARIA_USER_CONFIG
+base=$(dirname "$(realpath "$0")")
+# Only the private bus receives these variables. Never import into systemd --user.
+vars=(WAYLAND_DISPLAY XDG_CONFIG_HOME XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_MENU_PREFIX QT_QPA_PLATFORMTHEME)
+for name in DISPLAY XAUTHORITY; do
+    if [[ -n ${!name:-} ]]; then vars+=("$name"); fi
+done
+/usr/bin/dbus-update-activation-environment "${vars[@]}"
+agent=
+if [[ -x /usr/lib/polkit-kde-authentication-agent-1 ]]; then
+    /usr/lib/polkit-kde-authentication-agent-1 &
+    agent=$!
+fi
+finish() {
+    if [[ -n $agent ]]; then kill "$agent" 2>/dev/null || true; fi
+}
+trap finish EXIT
+export LUNARIA_SESSION=1
+cd "$HOME"
+"$base/lunaria-shell"

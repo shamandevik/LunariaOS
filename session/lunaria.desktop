@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria (Wayland)
+Comment=Lunaria desktop on KWin
+Comment[ru]=Рабочий стол Lunaria на KWin
+Exec=/usr/local/lib/lunaria-session/start-session
+TryExec=/usr/local/lib/lunaria-session/start-session

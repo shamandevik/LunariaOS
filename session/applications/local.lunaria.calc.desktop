@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria Calculator
+Name[ru]=Калькулятор Lunaria
+Exec=/usr/local/lib/lunaria-session/lunaria-shell --calc
+TryExec=/usr/local/lib/lunaria-session/lunaria-shell
+Icon=/usr/local/lib/lunaria-session/calc.svg
+Categories=Utility;Calculator;
+Terminal=false
+OnlyShowIn=X-Lunaria;

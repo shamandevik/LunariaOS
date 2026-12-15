@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria Notes
+Name[ru]=Заметки Lunaria
+Exec=/usr/local/lib/lunaria-session/lunaria-shell --notes
+TryExec=/usr/local/lib/lunaria-session/lunaria-shell
+Icon=/usr/local/lib/lunaria-session/notes.svg
+Categories=Utility;
+Terminal=false
+OnlyShowIn=X-Lunaria;

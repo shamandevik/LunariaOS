@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria Terminal
+Name[ru]=Терминал Lunaria
+Exec=/usr/local/lib/lunaria-session/lunaria-terminal
+TryExec=/usr/local/lib/lunaria-session/lunaria-terminal
+Icon=/usr/local/lib/lunaria-session/terminal.svg
+Categories=System;TerminalEmulator;
+Terminal=false
+OnlyShowIn=X-Lunaria;

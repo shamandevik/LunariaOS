@@ -1,0 +1,48 @@
+#!/usr/bin/bash
+# Called only by the login manager. Keep Plasma and its activation bus untouched.
+set -euo pipefail
+if (( EUID == 0 )) || [[ -n ${WAYLAND_DISPLAY:-} || -n ${DISPLAY:-} ]]; then
+    echo "Выберите Lunaria на экране входа, запуск поверх другого сеанса отключён." >&2
+    exit 1
+fi
+: "${XDG_RUNTIME_DIR:?Требуется сеанс пользователя}"
+base=$(dirname "$(realpath "$0")")
+[[ -x $base/lunaria-shell && -x $base/start-shell ]] || exit 1
+export XDG_SESSION_TYPE=wayland XDG_SESSION_DESKTOP=lunaria
+export XDG_CURRENT_DESKTOP=X-Lunaria:KDE XDG_MENU_PREFIX=plasma-
+export QT_QPA_PLATFORMTHEME=kde
+# KWin gets its own settings. The shell, portals and launched apps use the
+# original configuration directory so that browser and chat profiles survive.
+export LUNARIA_USER_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
+config=$LUNARIA_USER_CONFIG/lunaria-session/kwin
+(
+    umask 077
+    mkdir -p "$config"
+    for name in kxkbrc kcminputrc kwinoutputconfig.json kscreenlockerrc; do
+        if [[ -f $LUNARIA_USER_CONFIG/$name && ! -e $config/$name ]]; then
+            cp -- "$LUNARIA_USER_CONFIG/$name" "$config/$name"
+        fi
+    done
+    if [[ ! -e $config/kdeglobals ]]; then
+        cp -- "$base/LunariaNight.colors" "$config/kdeglobals"
+    fi
+    if [[ ! -e $config/kwinrc ]]; then
+        cat > "$config/kwinrc" <<'CONFIG'
+[org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze
+ButtonsOnLeft=
+ButtonsOnRight=IAX
+BorderSizeAuto=false
+BorderSize=None
+
+[Plugins]
+blurEnabled=true
+CONFIG
+    fi
+)
+unset QT_QPA_PLATFORM WAYLAND_SOCKET
+# KWin keeps screen locking enabled. Its lifetime follows start-shell.
+exec /usr/bin/dbus-run-session -- /usr/bin/env XDG_CONFIG_HOME="$config" \
+    /usr/bin/kwin_wayland --drm --xwayland --no-kactivities \
+    --exit-with-session "$base/start-shell"

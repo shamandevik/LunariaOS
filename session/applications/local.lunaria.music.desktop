@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria Music
+Name[ru]=Музыка Lunaria
+Exec=/usr/local/lib/lunaria-session/lunaria-shell --music
+TryExec=/usr/local/lib/lunaria-session/lunaria-shell
+Icon=/usr/local/lib/lunaria-session/music.svg
+Categories=AudioVideo;Player;
+Terminal=false
+OnlyShowIn=X-Lunaria;

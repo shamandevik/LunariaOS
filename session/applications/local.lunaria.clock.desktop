@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria Clock
+Name[ru]=Часы Lunaria
+Exec=/usr/local/lib/lunaria-session/lunaria-shell --clock
+TryExec=/usr/local/lib/lunaria-session/lunaria-shell
+Icon=/usr/local/lib/lunaria-session/clock.svg
+Categories=Utility;
+Terminal=false
+OnlyShowIn=X-Lunaria;

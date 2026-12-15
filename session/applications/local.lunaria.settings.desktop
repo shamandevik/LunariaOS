@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria Settings
+Name[ru]=Параметры Lunaria
+Exec=/usr/local/lib/lunaria-session/lunaria-shell --settings
+TryExec=/usr/local/lib/lunaria-session/lunaria-shell
+Icon=/usr/local/lib/lunaria-session/settings.svg
+Categories=Settings;
+Terminal=false
+OnlyShowIn=X-Lunaria;

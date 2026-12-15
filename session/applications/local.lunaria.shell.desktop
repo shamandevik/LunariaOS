@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria Shell
+Name[ru]=Оболочка Lunaria
+Exec=/usr/local/lib/lunaria-session/lunaria-shell
+TryExec=/usr/local/lib/lunaria-session/lunaria-shell
+Icon=/usr/local/lib/lunaria-session/moon.svg
+Categories=System;
+Terminal=false
+OnlyShowIn=X-Lunaria;
+NoDisplay=true
+X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,org_kde_plasma_virtual_desktop_management,org_kde_kwin_blur

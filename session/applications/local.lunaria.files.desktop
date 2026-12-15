@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria Files
+Name[ru]=Файлы Lunaria
+Exec=/usr/local/lib/lunaria-session/lunaria-files
+TryExec=/usr/local/lib/lunaria-session/lunaria-files
+Icon=/usr/local/lib/lunaria-session/files/folder.svg
+Categories=System;FileTools;FileManager;
+Terminal=false
+OnlyShowIn=X-Lunaria;

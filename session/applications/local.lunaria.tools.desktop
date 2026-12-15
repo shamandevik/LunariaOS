@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lunaria Tools
+Name[ru]=Инструменты Lunaria
+Exec=/usr/local/lib/lunaria-session/lunaria
+TryExec=/usr/local/lib/lunaria-session/lunaria
+Icon=/usr/local/lib/lunaria-session/moon.svg
+Categories=Utility;
+Terminal=false
+OnlyShowIn=X-Lunaria;
